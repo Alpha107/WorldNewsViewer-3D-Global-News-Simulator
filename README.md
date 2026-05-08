@@ -222,16 +222,19 @@ The interface follows a dark intelligence dashboard aesthetic inspired by:
 #  Preview
 
 ##  Global Globe View
-(Add Screenshot)
+
+<img width="1117" height="808" alt="Screenshot 2026-05-08 153456" src="https://github.com/user-attachments/assets/cedf4ca4-37b1-4d04-8081-2ac162d28a66" />
 
 ##  Real-Time News Feed
-(Add Screenshot)
 
-##  Sentiment Intelligence Overlay
-(Add Screenshot)
+<img width="1912" height="856" alt="Screenshot 2026-05-08 153547" src="https://github.com/user-attachments/assets/35e6955f-0ff7-469f-927c-eb70caa909cb" />
 
-##  AI Event Clustering
-(Add Screenshot)
+##  Overlay
+
+<img width="386" height="831" alt="Screenshot 2026-05-08 153636" src="https://github.com/user-attachments/assets/d49e7120-9247-4bcb-a22f-207597923abc" />
+
+
+<img width="1907" height="852" alt="Screenshot 2026-05-08 153724" src="https://github.com/user-attachments/assets/702b9b9c-5afd-443b-8e2d-d0ff98662742" />
 
 ---
 
