@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="WorldNewsViewer — an interactive 3D globe news simulator. Explore real-time global news filtered by country with stunning orbital animations.">
+  <meta name="theme-color" content="#050a14">
+  <title>WorldNewsViewer — 3D Global News Simulator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ══════════════════════════════ HEADER ══════════════════════════════ -->
+    <header id="app-header">
+      <div class="header-brand">
+        <div class="brand-icon">🌍</div>
+        <div>
+          <div class="brand-name">WorldNewsViewer</div>
+          <div class="brand-sub">Live Intelligence Feed</div>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="live-dot"></div>
+        <span class="live-label">Live</span>
+        <span class="last-updated" id="last-updated">Loading…</span>
+        <span id="sentiment-badge" class="sentiment-badge neutral" style="display:none">Analyzing…</span>
+      </div>
+
+      <div class="header-actions">
+        <button class="header-btn" id="btn-reset-globe" title="Reset Globe View">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          Reset Globe
+        </button>
+        <button class="header-btn mobile-toggle" id="btn-open-left">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="18" rx="1" />
+            <path d="M14 9h7M14 12h7M14 15h7" />
+          </svg>
+          News
+        </button>
+        <button class="header-btn mobile-toggle" id="btn-open-right">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+            <polyline points="17 6 23 6 23 12" />
+          </svg>
+          Trending
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══════════════════ LEFT SIDEBAR — Country News ════════════════════ -->
+    <aside id="sidebar-left" class="sidebar">
+
+      <!-- ── Category Filter Chips ── -->
+      <div class="cat-filter-bar">
+        <div class="cat-filter-label">Category</div>
+        <div class="cat-chips">
+          <button class="cat-chip active" data-cat="">All</button>
+          <button class="cat-chip" data-cat="general">General</button>
+          <button class="cat-chip" data-cat="business">Business</button>
+          <button class="cat-chip" data-cat="technology">Tech</button>
+          <button class="cat-chip" data-cat="sports">Sports</button>
+          <button class="cat-chip" data-cat="entertainment">Entertainment</button>
+          <button class="cat-chip" data-cat="politics">Politics</button>
+          <button class="cat-chip" data-cat="health">Health</button>
+          <button class="cat-chip" data-cat="science">Science</button>
+        </div>
+      </div>
+
+      <!-- ── Country Dropdown ── -->
+      <div class="sidebar-header">
+        <div class="sidebar-title">Country Filter</div>
+
+        <div class="select-wrap">
+          <svg class="select-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <select id="country-select" aria-label="Select country">
+            <!-- Populated by app.js -->
+          </select>
+          <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- ── Selected country display ── -->
+      <div class="selected-country-bar">
+        <div class="selected-country-info">
+          <span id="selected-country-flag">🇺🇸</span>
+          <span id="selected-country-name">United States</span>
+        </div>
+        <span id="news-count-badge">loading…</span>
+      </div>
+
+      <!-- ── News feed ── -->
+      <div class="news-feed" id="country-news-feed" role="feed" aria-label="Country news articles">
+        <!-- Injected by app.js -->
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════ CENTER — 3D Globe ══════════════════════════ -->
+    <main id="globe-area">
+
+      <!-- Stats overlay -->
+      <div class="globe-overlay">
+        <div class="globe-stat">
+          <span class="globe-stat-val" id="stat-countries">57</span>
+          <span class="globe-stat-label">Countries</span>
+        </div>
+        <div class="globe-divider"></div>
+        <div class="globe-stat">
+          <span class="globe-stat-val" id="stat-articles">—</span>
+          <span class="globe-stat-label">Articles</span>
+        </div>
+        <div class="globe-divider"></div>
+        <div class="globe-stat">
+          <span class="globe-stat-val">Live</span>
+          <span class="globe-stat-label">Feed</span>
+        </div>
+      </div>
+
+      <!-- Globe canvas -->
+      <div id="globe-container"></div>
+
+      <!-- Sentiment legend -->
+      <div class="sentiment-legend">
+        <span class="leg-dot" style="background:#10b981"></span>Positive
+        <span class="leg-dot" style="background:#f59e0b;margin-left:8px"></span>Neutral
+        <span class="leg-dot" style="background:#ef4444;margin-left:8px"></span>Negative
+      </div>
+
+      <!-- Global Events Panel -->
+      <div id="global-events-panel" class="global-events-panel" style="display:none">
+        <div class="gep-header">
+          <span class="gep-title">🌐 Global Events Detected</span>
+          <button class="gep-close"
+            onclick="document.getElementById('global-events-panel').style.display='none'">×</button>
+        </div>
+        <div id="global-events-list" class="gep-list"></div>
+      </div>
+      <div class="globe-hint">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        Click globe or use dropdown to filter news by country
+      </div>
+    </main>
+
+    <!-- ═══════════════════ RIGHT SIDEBAR — Country Trending ═══════════════ -->
+    <aside id="sidebar-right" class="sidebar">
+
+      <div class="trending-feed-header">
+        <div class="fire-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2c0 0-5 5.5-5 10a5 5 0 0 0 10 0c0-4.5-5-10-5-10zm0 14a3 3 0 0 1-3-3c0-2.5 3-6.5 3-6.5s3 4 3 6.5a3 3 0 0 1-3 3z" />
+          </svg>
+          Trending
+        </div>
+        <span class="trending-country-label" id="trending-country-name">🇺🇸 United States</span>
+      </div>
+
+      <div class="news-feed" id="trending-news-feed" role="feed" aria-label="Country trending news">
+        <!-- Injected by app.js -->
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════ TICKER BAR ═════════════════════════════════ -->
+    <footer id="ticker-bar" aria-label="Breaking news ticker" aria-live="polite">
+      <div class="ticker-label">
+        <div class="live-dot"></div>
+        Breaking
+      </div>
+      <span id="ticker-text">Loading headlines…</span>
+    </footer>
+
+  </div><!-- /#app -->
+
+  <!-- TF.js + Universal Sentence Encoder (for Global Event Detector) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.16.0/dist/tf.min.js"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/@tensorflow-models/universal-sentence-encoder@1.3.3/dist/universal-sentence-encoder.min.js"></script>
+
+  <!-- Three.js (must load before Globe.gl) -->
+  <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+  <!-- Globe.gl -->
+  <script src="https://unpkg.com/globe.gl@2.30.0/dist/globe.gl.min.js"></script>
+
+  <!-- App modules -->
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/news.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    function animateCounter(id, target, suffix = '') {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let current = 0;
+      const step = Math.ceil(target / 40);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 30);
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => animateCounter('stat-countries', 57), 800);
+      // Update stored article count after app loads
+      setTimeout(() => {
+        if (typeof Store !== 'undefined') {
+          const { totalArticles } = Store.stats();
+          const el = document.getElementById('stat-articles');
+          if (el) el.textContent = totalArticles > 0 ? totalArticles + '+' : '—';
+        }
+      }, 3000);
+    });
+  </script>
+</body>
+
+</html>
