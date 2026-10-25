@@ -1,323 +1,67 @@
-#  WorldNewsViewer — 3D Global News Intelligence Platform
+<h1 align="center">🌍 WorldNewsViewer</h1>
 
-WorldNewsViewer is an interactive 3D geopolitical intelligence platform that visualizes real-time global news on a WebGL-powered globe.
+<p align="center">Live world news on a spinning 3D globe — coloured by sentiment, with AI that links the same story across countries.</p>
 
-The platform combines:
-- real-time international news aggregation
-- geospatial visualization
-- sentiment analysis
-- AI-powered event clustering
+<p align="center">
+  <img src="https://img.shields.io/badge/3D-Globe.gl%20%2B%20Three.js-black" alt="Globe.gl">
+  <img src="https://img.shields.io/badge/AI-TensorFlow.js%20USE-ff6f00" alt="TF.js">
+  <img src="https://img.shields.io/badge/stack-vanilla%20JS-f7df1e" alt="Vanilla JS">
+  <img src="https://img.shields.io/badge/repo-partial%20upload-yellow" alt="Partial">
+</p>
 
-to create an immersive global intelligence dashboard capable of tracking how information propagates across countries and regions.
+<p align="center"><img src="https://github.com/user-attachments/assets/cedf4ca4-37b1-4d04-8081-2ac162d28a66" width="760" alt="Globe view"></p>
 
----
+> **Partial upload.** This repo has `index.html` and the stylesheet. The `js/` folder (globe, news, AI,
+> store) isn't committed, so the page loads without its logic.
+> [Details →](#status--known-issues)
 
-#  Core Features
+## Features
 
-##  Interactive 3D Globe Visualization
-
-The platform uses Globe.gl and Three.js to render a real-time interactive Earth visualization with:
-
-- country-level news markers
-- animated orbital effects
-- geographic navigation
-- dynamic pulse indicators
-- smooth WebGL rendering
-
-Users can rotate, zoom, and interact with countries directly to explore region-specific news streams.
-
----
-
-##  Real-Time Global News Aggregation
-
-The system collects and visualizes live news feeds from multiple countries worldwide.
-
-### Supported Features
-- Multi-country news ingestion
-- Region-based filtering
-- Category-based filtering
-- Live headline updates
-- Breaking news ticker
-
-### News Categories
-- Technology
-- Politics
-- Business
-- Science
-- Health
-- Entertainment
-
----
-
-##  AI-Powered Intelligence Layer
-
-### Sentiment Analysis Engine
-
-The platform performs real-time sentiment classification on incoming news articles.
-
-Countries are dynamically color-coded based on:
-- Positive sentiment
-- Neutral sentiment
-- Negative sentiment
-
-This provides a rapid visual overview of global emotional and political trends.
-
----
-
-### Global Event Detection
-
-Using TensorFlow.js and the Universal Sentence Encoder (USE), the system detects semantically related stories across countries.
-
-This allows identification of:
-- emerging global events
-- cross-border news clusters
-- synchronized geopolitical developments
-
----
-
-#  System Architecture
-
-```text
-News APIs
-    ↓
-Data Ingestion Layer
-    ↓
-News Processing Pipeline
-    ↓
-AI Analysis Engine
- ├── Sentiment Analysis
- └── Event Similarity Detection
-    ↓
-Geospatial Mapping Engine
-    ↓
-3D Globe Visualization
-    ↓
-Interactive Intelligence Dashboard
-```
-
----
-
-#  Technology Stack
-
-| Layer | Technologies |
+| | |
 |---|---|
-| Frontend | HTML5, CSS3, Vanilla JavaScript |
-| 3D Rendering | Three.js, Globe.gl, WebGL |
-| AI/NLP | TensorFlow.js, Universal Sentence Encoder |
-| Data Source | TheNewsAPI |
-| UI Design | Glassmorphism, Responsive UI |
-| State Management | Custom JavaScript Store Architecture |
+| 🌐 **3D globe** | Country markers, pulses, orbit effects; click a country for its news |
+| 📰 **Live news** | Multi-country headlines (TheNewsAPI) with region and category filters plus a breaking ticker |
+| 🙂 **Sentiment map** | Each country coloured positive, neutral or negative from its headlines |
+| 🧠 **Event detection** | Universal Sentence Encoder in the browser groups related stories across borders |
 
----
+<table>
+  <tr>
+    <td width="70%"><img src="https://github.com/user-attachments/assets/35e6955f-0ff7-469f-927c-eb70caa909cb" alt="News feed"><br><sub>Live news feed</sub></td>
+    <td width="30%"><img src="https://github.com/user-attachments/assets/d49e7120-9247-4bcb-a22f-207597923abc" alt="Overlay"><br><sub>Country overlay</sub></td>
+  </tr>
+</table>
 
-#  Project Structure
+## How it works
 
-```text
-WorldNewsViewer/
-│
-├── index.html
-│
-├── css/
-│   └── style.css
-│
-├── js/
-│   ├── config.js
-│   ├── store.js
-│   ├── news.js
-│   ├── globe.js
-│   ├── ai.js
-│   └── app.js
-│
-└── assets/
+```mermaid
+flowchart LR
+    A["TheNewsAPI"] --> N["news.js<br/>fetch + filter"]
+    N --> S["Sentiment"]
+    N --> U["USE embeddings<br/>similar stories"]
+    S --> G["globe.js<br/>Globe.gl + Three.js"]
+    U --> G
 ```
 
----
+## Run it
 
-#  Installation & Setup
+Runs entirely in the browser, with no backend.
 
-## 1. Clone Repository
+1. Add `js/` (`config.js`, `store.js`, `news.js`, `globe.js`, `ai.js`, `app.js`) and move `style.css` to `css/style.css`, which is the path `index.html` expects.
+2. Put your TheNewsAPI key in `js/config.js`.
+3. Serve the folder: `python -m http.server 8000`, then open <http://localhost:8000>.
 
-```bash
-git clone https://github.com/Alpha107/WorldNewsViewer-3D-Global-News-Simulator.git
-cd WorldNewsViewer-3D-Global-News-Simulator
-```
+## Status & known issues
 
----
+| Issue | Effect |
+|---|---|
+| `js/` folder not committed | No globe, news or AI. Only the static layout renders |
+| `style.css` is at the root, but the page links `css/style.css` | Page loads unstyled |
+| API key lives in client-side `config.js` | Anyone can read it in the browser; use a small proxy for public hosting |
+| USE model (~25 MB) loads on start | Slow first load on mobile |
+| Headline-level sentiment | Coarse; sarcasm and mixed stories get misread |
 
-## 2. Configure API Key
+## Roadmap
 
-Open:
-
-```javascript
-js/config.js
-```
-
-Add your API key:
-
-```javascript
-const CONFIG = {
-  NEWS_API_KEY: "YOUR_API_KEY"
-};
-```
-
----
-
-## 3. Launch Application
-
-### Option 1 — VS Code Live Server
-Use the Live Server extension.
-
-### Option 2 — Python HTTP Server
-
-```bash
-python -m http.server 8000
-```
-
-Open:
-
-```text
-http://localhost:8000
-```
-
----
-
-#  Visualization Pipeline
-
-The rendering engine follows this workflow:
-
-```text
-News Fetching
-      ↓
-Country Mapping
-      ↓
-Sentiment Processing
-      ↓
-AI Event Clustering
-      ↓
-Geospatial Coordinate Binding
-      ↓
-3D Globe Rendering
-      ↓
-Interactive User Exploration
-```
-
----
-
-#  UI/UX Design Philosophy
-
-The interface follows a dark intelligence dashboard aesthetic inspired by:
-- geopolitical monitoring systems
-- aerospace visualization interfaces
-- cyber intelligence platforms
-
-### Design Features
-- Glassmorphism panels
-- Dynamic lighting effects
-- Neon-accented visual hierarchy
-- Responsive layouts
-- Animated geographic indicators
-
----
-
-#  Preview
-
-##  Global Globe View
-
-<img width="1117" height="808" alt="Screenshot 2026-05-08 153456" src="https://github.com/user-attachments/assets/cedf4ca4-37b1-4d04-8081-2ac162d28a66" />
-
-##  Real-Time News Feed
-
-<img width="1912" height="856" alt="Screenshot 2026-05-08 153547" src="https://github.com/user-attachments/assets/35e6955f-0ff7-469f-927c-eb70caa909cb" />
-
-##  Overlay
-
-<img width="386" height="831" alt="Screenshot 2026-05-08 153636" src="https://github.com/user-attachments/assets/d49e7120-9247-4bcb-a22f-207597923abc" />
-
-
-<img width="1907" height="852" alt="Screenshot 2026-05-08 153724" src="https://github.com/user-attachments/assets/702b9b9c-5afd-443b-8e2d-d0ff98662742" />
-
----
-
-#  Challenges Faced
-
-Key technical challenges during development included:
-
-- optimizing WebGL rendering performance
-- synchronizing real-time data updates
-- handling geographic coordinate mapping
-- implementing efficient sentiment analysis in-browser
-- reducing lag during globe interactions
-- clustering semantically related articles
-
----
-
-#  Future Improvements
-
-Planned future enhancements include:
-
-- multilingual NLP support
-- live websocket news streaming
-- advanced transformer-based sentiment analysis
-- historical geopolitical timeline replay
-- country relationship heatmaps
-- AI-generated global summaries
-- satellite/weather overlay integration
-- user-custom intelligence feeds
-
----
-
-#  Potential Applications
-
-This platform can be extended for:
-- geopolitical intelligence systems
-- crisis monitoring
-- journalism analytics
-- OSINT dashboards
-- international media analysis
-- global trend monitoring
-- educational visualization systems
-
----
-
-#  Contributing
-
-Contributions are welcome.
-
-Areas for contribution:
-- AI model improvements
-- rendering optimization
-- UI enhancements
-- geographic datasets
-- NLP improvements
-- multilingual support
-
----
-
-#  License
-
-This project is licensed under the MIT License.
-
----
-
-#  Author
-
-**Abashesh Ranabhat**  
-Computer Engineer • AI & Robotics Enthusiast • Intelligent Systems Developer
-
-GitHub: https://github.com/Alpha107
-
-LinkedIn:
-https://www.linkedin.com/in/abashesh-ranabhat-803534259/
-
----
-
-#  Final Note
-
-WorldNewsViewer demonstrates the integration of:
-- AI
-- geospatial visualization
-- real-time data systems
-- WebGL rendering
-- intelligent information analysis
-
-to create a modern interactive global intelligence platform.
+- [ ] Commit `js/`, fix the CSS path, add `config.example.js`
+- [ ] Serverless proxy to hide the API key
+- [ ] Timeline scrubber to replay how a story spreads
