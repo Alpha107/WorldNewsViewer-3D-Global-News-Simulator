@@ -55,7 +55,6 @@ Runs entirely in the browser, with no backend.
 | Issue | Effect |
 |---|---|
 | `js/` folder not committed | No globe, news or AI. Only the static layout renders |
-| `style.css` is at the root, but the page links `css/style.css` | Page loads unstyled |
 | API key lives in client-side `config.js` | Anyone can read it in the browser; use a small proxy for public hosting |
 | USE model (~25 MB) loads on start | Slow first load on mobile |
 | Headline-level sentiment | Coarse; sarcasm and mixed stories get misread |
